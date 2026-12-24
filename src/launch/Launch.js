@@ -59,8 +59,8 @@ const Launch = () => {
 
   const actions = useMemo(
     () => [
-      { id: "go-new", group: "Jump to", label: "What's in 5", run: () => goTo("whats-new") },
       { id: "go-numbers", group: "Jump to", label: "By the numbers", run: () => goTo("numbers") },
+      { id: "go-new", group: "Jump to", label: "What's in 5", run: () => goTo("whats-new") },
       { id: "go-modules", group: "Jump to", label: "Modules", keywords: "projects", run: () => goTo("modules") },
       { id: "go-changelog", group: "Jump to", label: "Changelog", keywords: "experience work jobs", run: () => goTo("changelog") },
       { id: "go-specs", group: "Jump to", label: "Tech specs", keywords: "skills education", run: () => goTo("specs") },

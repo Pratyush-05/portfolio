@@ -371,7 +371,7 @@ kbd {
   opacity: 0.9;
 }
 
-.card:not(.is-front) > :not(.card-top) {
+.card:not(.is-front) > * {
   visibility: hidden;
 }
 
@@ -450,7 +450,7 @@ kbd {
 
 /* Numbers */
 .numbers {
-  padding: 1rem 0 clamp(3rem, 8vh, 5rem);
+  padding: 1rem 0 0;
   scroll-margin-top: 4rem;
 }
 
@@ -483,11 +483,11 @@ kbd {
 }
 
 .stat-value {
-  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .stat-label {
@@ -510,7 +510,7 @@ kbd {
 
 /* Sections */
 .section {
-  padding: clamp(3.5rem, 9vh, 6rem) 0 0;
+  padding: clamp(3rem, 7vh, 5rem) 0 0;
   scroll-margin-top: 3rem;
 }
 
@@ -561,13 +561,13 @@ kbd {
   border-color: var(--ink);
 }
 
-.tile-wide p {
+.tile.tile-wide p {
   color: color-mix(in srgb, var(--bg) 78%, transparent);
   max-width: 40rem;
 }
 
 .tile-tall {
-  grid-row: span 2;
+  grid-row: span 3;
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
@@ -576,7 +576,7 @@ kbd {
   justify-content: flex-end;
 }
 
-.tile-tall p {
+.tile.tile-tall p {
   color: rgba(23, 18, 31, 0.78);
 }
 
@@ -1037,7 +1037,7 @@ kbd {
 }
 
 .cmd-item.has-heading::before {
-  content: attr(data-heading);
+  content: attr(data-heading) / "";
   position: absolute;
   left: 0.85rem;
   top: -1.35rem;
