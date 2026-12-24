@@ -1,6 +1,7 @@
 import React from "react";
 import "./Home.css";
 import Projects from "./Projects";
+import Writing from "./Writing";
 import Skills from "./Skills";
 import Experience from "./Experince";
 import Education from "./Education";
@@ -75,6 +76,18 @@ const Home = () => {
                 Projects
               </Link>
             </li>
+            <li className="nav-item">
+              <Link
+                to="writing"
+                spy={true}
+                className="nav-link"
+                smooth={true}
+                duration={500}
+                activeClass="active"
+              >
+                Writing
+              </Link>
+            </li>
           </ul>
 
           <DownloadResumeButton googleDriveLink={googleDriveResumeLink} />
@@ -106,6 +119,12 @@ const Home = () => {
               <h2 className="sect">Projects</h2>
               <hr />
               <Projects />
+            </div>
+            <br />
+            <div className="subheading" id="writing" name="writing">
+              <h2 className="sect">Writing</h2>
+              <hr />
+              <Writing />
             </div>
             <br />
           </div>
