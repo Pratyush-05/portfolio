@@ -10,9 +10,7 @@ import SocialMedia from "./SocialMedia";
 import { Link } from "react-scroll";
 
 const Home = () => {
-  // TODO: point this at the current (Mastercard) resume
-  const googleDriveResumeLink =
-    "https://drive.google.com/file/d/1SaArfQQr27BTDmrU9QmYSY4ntK1KphTL/view?usp=sharing";
+  const googleDriveResumeLink = `${process.env.PUBLIC_URL}/Pratyush_Purohit_Resume.pdf`;
   return (
     <div className="mainContainer">
       <div className="leftSection">
