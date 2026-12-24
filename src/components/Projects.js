@@ -1,6 +1,4 @@
 import React from "react";
-import expenseTrackerImage from "../assets/expense-tracker.jpg";
-import speedTypingTestImage from "../assets/speed-typing-test.jpg";
 
 import ProjectCard from "./ProjectCard";
 
