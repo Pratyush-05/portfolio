@@ -10,7 +10,7 @@ import "./launch.css";
 
 const TAGS = {
   mastercard: { label: "Current role", current: true },
-  accenture: { label: "Promoted in 2022" },
+  accenture: { label: "Previous role" },
   auxentios: { label: "Internship" },
 };
 
@@ -139,7 +139,7 @@ const Launch = () => {
             <h1 id="hero-title" className="hero-title">
               Pratyush Purohit
             </h1>
-            <p className="hero-pitch">Full-stack engineer: React, TypeScript, Java, Spring Boot and AI engineering.</p>
+            <p className="hero-pitch">Full-stack engineer: React, TypeScript, Java, Spring Boot and AI.</p>
             <p className="hero-intro" id="intro">
               Software Engineer II at Mastercard with 5+ years of experience. I build features for a global payments
               reporting platform with 18,000+ users, and the LLM agents and MCP tooling that cut our complex debugging

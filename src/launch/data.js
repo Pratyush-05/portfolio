@@ -175,7 +175,7 @@ export const releases = [
 
 // Real figures from the resume. Each one links to the line it comes from.
 export const stats = [
-  { value: "30%", label: "faster application after a legacy migration", cite: "mc-perf" },
+  { value: "30%", label: "better application performance after a legacy migration", cite: "mc-perf" },
   { value: "70 to 75%", label: "less time on complex debugging, using AI agents", cite: "mc-debug" },
   { value: "24", label: "services tracked across 4 environments by a portal I built", cite: "mc-portal" },
   { value: "3,800+", label: "tests passing after security fixes, zero regressions", cite: "mc-vuln" },
