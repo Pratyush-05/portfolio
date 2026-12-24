@@ -1,103 +1,29 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import './Skills.css';
-import { FaReact, FaAngular, FaHtml5, FaCss3Alt, FaJsSquare, FaNodeJs, FaPython, FaJava, FaGitAlt, FaBootstrap } from 'react-icons/fa';
 
-const Skills = () => {
-  const skills = [
-    { icon: <FaReact />, name: 'React' },
-    { icon: <FaAngular />, name: 'Angular' },
-    { icon: <FaHtml5 />, name: 'HTML' },
-    { icon: <FaCss3Alt />, name: 'CSS' },
-    { icon: <FaJsSquare />, name: 'JavaScript' },
-    { icon: <FaNodeJs />, name: 'Node.js' },
-    { icon: <FaPython />, name: 'Python' },
-    { icon: <FaJava />, name: 'Java' },
-    { icon: <FaGitAlt />, name: 'Git' },
-    { icon: <FaBootstrap />, name: 'Bootstrap' },
-  ];
+const skillGroups = [
+  { title: 'AI Engineering', items: ['Claude Code', 'GitHub Copilot', 'Model Context Protocol (MCP)', 'FastMCP', 'LLM Agents', 'Context Engineering'] },
+  { title: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML', 'CSS'] },
+  { title: 'Front-End', items: ['React', 'Angular', 'Micro-Frontends (Module Federation)', 'Angular Material', 'Vite'] },
+  { title: 'Back-End', items: ['Spring Boot', 'Node.js', 'Microservices', 'REST APIs', 'WebSockets'] },
+  { title: 'Databases', items: ['Oracle', 'MongoDB', 'Flyway'] },
+  { title: 'DevOps & Monitoring', items: ['Jenkins', 'Kubernetes', 'Artifactory', 'Bitbucket', 'Splunk', 'Vercel'] },
+  { title: 'Testing & Security', items: ['JUnit', 'Mockito', 'Vitest', 'Playwright', 'Checkmarx One', 'SonarQube'] },
+];
 
-  return (
-    <div className="skills-container">
-      {window.innerWidth <= 768 ? (
-        <SwipeableSkillsSection skills={skills} />
-      ) : (
-        <SkillsGrid skills={skills} />
-      )}
-    </div>
-  );
-};
-
-const SwipeableSkillsSection = ({ skills }) => {
-  const containerRef = useRef(null);
-  const [isScrolling, setIsScrolling] = useState(false);
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const infiniteSkills = [...skills, ...skills, ...skills];
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolling(true);
-    };
-
-    const container = containerRef.current;
-    if (window.innerWidth <= 768 && container) {
-      container.addEventListener('scroll', handleScroll);
-    }
-
-    return () => {
-      if (window.innerWidth <= 768 && container) {
-        container.removeEventListener('scroll', handleScroll);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    let timer;
-
-    const startAutoScroll = () => {
-      timer = setInterval(() => {
-        setScrollPosition((prevPosition) => (prevPosition + 100) % (infiniteSkills.length * 100));
-      }, 2000);
-    };
-
-    const stopAutoScroll = () => {
-      clearInterval(timer);
-    };
-
-    if (window.innerWidth <= 768 && !isScrolling) {
-      startAutoScroll();
-    } else {
-      stopAutoScroll();
-    }
-
-    return stopAutoScroll;
-  }, [isScrolling, infiniteSkills.length]);
-
-
-  return (
-    <div ref={containerRef}>
-      <div className="skills-row" style={{ transform: `translateX(-${scrollPosition}%)` }}>
-        {infiniteSkills.map((skill, index) => (
-          <div key={index} className="skill-cell">
-            <div className="skill-icon">{skill.icon}</div>
-            <div className="skill-name">{skill.name}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const SkillsGrid = ({ skills }) => {
-  return (
-    <div className="skills-grid">
-      {skills.map((skill, index) => (
-        <div key={index} className="skill-cell">
-          <div className="skill-icon">{skill.icon}</div>
-          <div className="skill-name">{skill.name}</div>
+const Skills = () => (
+  <div className="skills-container">
+    {skillGroups.map((group) => (
+      <div key={group.title} className="skill-group">
+        <h3 className="skill-group-title">{group.title}</h3>
+        <div className="tech-stacks">
+          {group.items.map((item) => (
+            <span key={item} className="tech-stack">{item}</span>
+          ))}
         </div>
-      ))}
-    </div>
-  );
-};
+      </div>
+    ))}
+  </div>
+);
 
 export default Skills;

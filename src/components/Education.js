@@ -4,7 +4,7 @@ import {
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import { FaGraduationCap, FaBookReader, FaLaptopCode } from "react-icons/fa";
+import { FaLaptopCode } from "react-icons/fa";
 import "./Education.css";
 
 
@@ -14,26 +14,10 @@ const Education = () => {
     {
       institution: "College of Engineering and Technology",
       course: "B.Tech (Information Technology)",
-      grades: "CGPA: 8.23",
+      grades: "CGPA: 8.93/10",
       location: "Bhubaneswar, Odisha",
       time: "2017 - 2021",
       icon: <FaLaptopCode />,
-    },
-    {
-      institution: "Vidyashram Public School",
-      course: "XII (CBSE)",
-      grades: "Percentage: 86.4%",
-      location: "Kota, Rajasthan",
-      time: "2014 - 2016",
-      icon: <FaBookReader />,
-    },
-    {
-      institution: "Little Flower School",
-      course: "X (ICSE)",
-      grades: "Percentage: 95.6%",
-      location: "Balangir, Odisha",
-      time: "2004 - 2014",
-      icon: <FaGraduationCap />,
     },
   ];
 

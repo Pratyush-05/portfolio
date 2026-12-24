@@ -3,80 +3,68 @@ import WorkExperience from "./WorkExperience";
 const Experience = () => {
   const workExperiences = [
     {
-      company: "Accenture, India",
+      company: "Mastercard",
       location: "Pune, India",
-      role: "Application Development Analyst",
-      startDate: "September 2022",
+      role: "Software Engineer II, Operational Reports",
+      startDate: "May 2025",
       endDate: "Present",
       responsibilities: [
-        "Working as an Angular web developer to build responsive web pages for Accenture AWS Business Group (AABG) to help clients become cloud-native by enabling them to set up cloud infrastructure through the web application.",
-        "Integrated APIs and used Reactive forms to create multi-step forms to fetch inputs, apply validations, and send the entered value to the backend.",
-        "Created pages having features like instant search (using Pipes), applying filters, sorting, and displaying status by manipulating components of the Angular Material UI library and writing logic in TypeScript.",
+        "Improved application performance by 30% by migrating legacy reporting systems to a modern Operational Reports platform.",
+        "Delivered full-stack features in React, TypeScript, Java, Spring Boot and Oracle SQL for report discovery, user access management, customer entitlements and multi-entity reporting.",
+        "Designed a React micro-frontend architecture (Module Federation) so an AI-powered chatbot ships independently inside the reporting app across test, pre-production and production.",
+        "Cut complex debugging time by 70 to 75% with AI-assisted root-cause analysis workflows built on GitHub Copilot and MCP.",
+        "Built an LLM root-cause agent on Claude that investigates incidents through read-only Splunk, Jenkins and Bitbucket MCP tools and returns structured findings with confidence labels.",
+        "Built a zero-dependency Node.js MCP server (11 tools) over 30+ repositories that traces code to PRs and Jira, maps cross-service impact and serves each repo's context to AI agents.",
+        "Started Context as Code, a team program that keeps AI-readable docs (API contracts, design decisions) in each repo, drafted by an LLM pipeline and kept current by a Jenkins PR check.",
+        "Built a deployment-intelligence portal solo (React 19, Spring Boot 4, Java 21, 100+ REST endpoints) that proves the exact commit running for 24 services across 4 environments, with release-readiness checks and Go/No-go verdicts.",
+        "Remediated open-source vulnerabilities in 4 services with zero regressions (3,800+ tests passing).",
       ],
-      techStacks: [
-        "Angular",
-        "Reactive Forms",
-        "Angular Material",
-        "TypeScript",
-      ],
+      techStacks: ["React", "TypeScript", "Java", "Spring Boot", "Oracle", "MCP", "Claude", "Jenkins", "Kubernetes", "Splunk"],
     },
     {
-      company: "Accenture, India",
-      location: "Bengaluru, India",
-      role: "Application Development Associate",
+      company: "Accenture",
+      location: "Pune, India",
+      role: "Application Development Analyst (promoted from Associate, 2022)",
       startDate: "June 2021",
-      endDate: "August 2022",
+      endDate: "May 2025",
       responsibilities: [
-        "Created reusable UI components such as charts, maps, tables and other graphical representations for data visualization using Angular to build a component library for Accenture.",
-        "Wrote unit test cases using Jasmine and Karma to increase code coverage.",
-        "Analysed SonarQube reports and refactored code to resolve code smells and security hotspots to improve code quality and decrease code complexity.",
-        "Cleared TechLeap by Accenture and was eligible for fast-track promotion.",
+        "Reduced search time from 7 seconds to 3 seconds by redesigning search and optimising database queries.",
+        "Raised user engagement and satisfaction by 25% by redesigning key UI components with instant search, filters and sorting.",
+        "Cut client infrastructure deployment time by 40% with Angular reactive-form pages for an AWS cloud-setup web app.",
+        "Built reusable Angular chart, map and table components for an Accenture UI library, with Jasmine and Karma unit tests.",
       ],
-      techStacks: ["Angular", "Jasmine", "Karma", "SonarQube"],
+      techStacks: ["Angular", "TypeScript", "Angular Material", "REST APIs", "Jasmine", "Karma"],
     },
     {
-      company: "Auxentious Technologies",
+      company: "Auxentios Technologies",
       location: "Bhubaneswar, Odisha",
-      role: "Front-end Developer",
+      role: "Front-end Intern",
       startDate: "January 2021",
       endDate: "April 2021",
       responsibilities: [
-        "Involved in building the front-end application for the company using React.",
-        "Worked with the UX team to analyse and understand business requirements and converted the same into UI application.",
-        "Collaborated with the Backend team to create JSON schema and integrate API with UI.",
+        "Built the company's front-end application in React, turning UX and business requirements into UI.",
+        "Worked with the backend team to define JSON schemas and integrate APIs with the UI.",
       ],
       techStacks: ["React", "Jest", "Tailwind CSS"],
-    },
-    {
-      company: "DRDO",
-      location: "Balasore, Odisha",
-      role: "Project: Classify Different Air-Borne Objects",
-      startDate: "May 2019",
-      endDate: "June 2019",
-      responsibilities: [
-        "The classification was done by applying machine learning algorithms to data received from radars.",
-        "Parameters such as signal strength, acceleration, altitude and velocity were considered. Partitioning of the trajectory was done using the moving window concept.",
-        "The accuracy rates of the classifier models were noted. It was concluded that the best model for such data is the Decision Tree (Accuracy: 99.69%)",
-      ],
-      techStacks: ["Python", "Machine Learning"],
     },
   ];
 
   return (
     <div>
       <p>
-        I have <strong>3 years of experience</strong> in developing scalable and
-        robust web applications. I have extensive experience in building
-        responsive web applications using{" "}
-        <strong>Angular, ReactJS, Javascript</strong>. I like to collaborate
-        closely with clients to understand their requirements and translate them
-        into efficient and user-friendly applications.
+        I'm a full-stack engineer with <strong>5+ years of experience</strong>,
+        now at <strong>Mastercard</strong> on a global payments reporting
+        platform with 18,000+ users. I build product features in{" "}
+        <strong>React, TypeScript, Java and Spring Boot</strong>, and the{" "}
+        <strong>AI engineering</strong> tools around them: MCP servers, LLM
+        agents and context pipelines that cut complex debugging time by 70 to
+        75%.
       </p>
 
       <p>
         I co-founded{" "}
         <strong>
-          <a href="https://www.instagram.com/the.odd.ball_/"> The Oddball</a>
+          <a href="https://www.instagram.com/the.odd.ball_/" target="_blank" rel="noopener noreferrer">The Oddball</a>
         </strong>
         , indulging my passion for research and infographics. This platform
         explores important issues, presenting information through visually
@@ -84,8 +72,8 @@ const Experience = () => {
         conversations.
       </p>
       <p>
-        When not coding or researching, I like to delve into books, competitive
-        badminton, stock trading.
+        When I'm not coding or researching, I'm reading, playing competitive
+        badminton or following the markets.
       </p>
       {workExperiences.map((experience, index) => (
         <WorkExperience

@@ -7,13 +7,13 @@ const SocialMedia = () => {
   return (
     <div className="social-media">
       <div className="social-icons">
-        <a href="https://www.linkedin.com/in/pratyushpurohit" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.linkedin.com/in/pratyushpurohit" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <FaLinkedinIn className="social-icon" />
         </a>
-        <a href="https://github.com/Pratyush-05" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/Pratyush-05" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <FaGithub className="social-icon" />
         </a>
-        <a href="https://twitter.com/iprotweet" target="_blank" rel="noopener noreferrer">
+        <a href="https://twitter.com/iprotweet" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
           <FaTwitter className="social-icon" />
         </a>
       </div>

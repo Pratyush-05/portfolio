@@ -4,7 +4,7 @@ import './WorkExperience.css';
 const WorkExperience = ({ company, location, role, startDate, endDate, responsibilities, techStacks }) => {
   const [expanded, setExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const truncatedResponsibilities = responsibilities.slice(0, 2);
+  const MOBILE_LIMIT = 3;
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
@@ -32,12 +32,12 @@ const WorkExperience = ({ company, location, role, startDate, endDate, responsib
         </div>
       </div>
       <div className="card-content">
-        {expanded ? (
-          <p className="responsibilities">{responsibilities.join(' ')}</p>
-        ) : (
-          <p className="responsibilities">{truncatedResponsibilities.join(' ')}</p>
-        )}
-        {isMobile && !expanded && responsibilities.length > 2 && (
+        <ul className="responsibilities">
+          {(isMobile && !expanded ? responsibilities.slice(0, MOBILE_LIMIT) : responsibilities).map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+        {isMobile && !expanded && responsibilities.length > MOBILE_LIMIT && (
           <div className="read-more-container">
             <button className="read-more-btn" onClick={handleReadMore}>
               Read More

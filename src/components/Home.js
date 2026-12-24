@@ -10,19 +10,19 @@ import SocialMedia from "./SocialMedia";
 import { Link } from "react-scroll";
 
 const Home = () => {
-  const googleDriveResumeLink =
-    "https://drive.google.com/file/d/1SaArfQQr27BTDmrU9QmYSY4ntK1KphTL/view?usp=sharing";
+  const googleDriveResumeLink = `${process.env.PUBLIC_URL}/Pratyush_Purohit_Resume.pdf`;
   return (
     <div className="mainContainer">
       <div className="leftSection">
         <div className="hero-content">
           <h1 className="name">Pratyush Purohit</h1>
-          <h2 className="designation">Front-end Developer</h2>
+          <h2 className="designation">Full-stack Engineer</h2>
+          <p className="tagline">React · TypeScript · Java · Spring Boot · AI Engineering</p>
           <Contact />
 
           <p className=" left-desc">
-            Hi, I'm Pratyush, a passionate front-end developer with expertise in
-            Angular and React.
+            Hi, I'm Pratyush. I build full-stack products and the AI tools that
+            help engineering teams ship them faster.
           </p>
 
           <ul className="navbar-nav">
