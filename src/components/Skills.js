@@ -1,33 +1,28 @@
 import React from 'react';
 import './Skills.css';
-import { FaReact, FaAngular, FaJava, FaNodeJs, FaPython, FaGitAlt, FaHtml5, FaBrain } from 'react-icons/fa';
-import { SiTypescript, SiSpringboot, SiMongodb, SiExpress } from 'react-icons/si';
 
-const skills = [
-  { icon: <FaReact />, name: 'React' },
-  { icon: <SiTypescript />, name: 'TypeScript' },
-  { icon: <FaAngular />, name: 'Angular' },
-  { icon: <FaJava />, name: 'Java' },
-  { icon: <SiSpringboot />, name: 'Spring Boot' },
-  { icon: <FaNodeJs />, name: 'Node.js' },
-  { icon: <SiExpress />, name: 'Express' },
-  { icon: <SiMongodb />, name: 'MongoDB' },
-  { icon: <FaBrain />, name: 'AI engineering' },
-  { icon: <FaPython />, name: 'Python' },
-  { icon: <FaHtml5 />, name: 'HTML & CSS' },
-  { icon: <FaGitAlt />, name: 'Git' },
+const skillGroups = [
+  { title: 'AI Engineering', items: ['Claude Code', 'GitHub Copilot', 'Model Context Protocol (MCP)', 'FastMCP', 'LLM Agents', 'Context Engineering'] },
+  { title: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML', 'CSS'] },
+  { title: 'Front-End', items: ['React', 'Angular', 'Micro-Frontends (Module Federation)', 'Angular Material', 'Vite'] },
+  { title: 'Back-End', items: ['Spring Boot', 'Node.js', 'Microservices', 'REST APIs', 'WebSockets'] },
+  { title: 'Databases', items: ['Oracle', 'MongoDB', 'Flyway'] },
+  { title: 'DevOps & Monitoring', items: ['Jenkins', 'Kubernetes', 'Artifactory', 'Bitbucket', 'Splunk', 'Vercel'] },
+  { title: 'Testing & Security', items: ['JUnit', 'Mockito', 'Vitest', 'Playwright', 'Checkmarx One', 'SonarQube'] },
 ];
 
 const Skills = () => (
   <div className="skills-container">
-    <div className="skills-grid">
-      {skills.map((skill) => (
-        <div key={skill.name} className="skill-cell">
-          <div className="skill-icon" aria-hidden="true">{skill.icon}</div>
-          <div className="skill-name">{skill.name}</div>
+    {skillGroups.map((group) => (
+      <div key={group.title} className="skill-group">
+        <h3 className="skill-group-title">{group.title}</h3>
+        <div className="tech-stacks">
+          {group.items.map((item) => (
+            <span key={item} className="tech-stack">{item}</span>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
   </div>
 );
 

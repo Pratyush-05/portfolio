@@ -184,3 +184,10 @@ strong {
 .sect {
   margin-bottom: 0px;
 }
+
+.tagline {
+  text-align: left;
+  margin-top: -0.5rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}

@@ -19,12 +19,12 @@ const Home = () => {
         <div className="hero-content">
           <h1 className="name">Pratyush Purohit</h1>
           <h2 className="designation">Full-stack Engineer</h2>
+          <p className="tagline">React · TypeScript · Java · Spring Boot · AI Engineering</p>
           <Contact />
 
           <p className=" left-desc">
-            Hi, I'm Pratyush, a full-stack engineer at Mastercard. I build web
-            products end to end with React, TypeScript, Java and Spring Boot,
-            and I'm increasingly building AI-powered features.
+            Hi, I'm Pratyush. I build full-stack products and the AI tools that
+            help engineering teams ship them faster.
           </p>
 
           <ul className="navbar-nav">

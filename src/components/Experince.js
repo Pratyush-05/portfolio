@@ -5,41 +5,35 @@ const Experience = () => {
     {
       company: "Mastercard",
       location: "Pune, India",
-      role: "Software Engineer II",
+      role: "Software Engineer II, Operational Reports",
       startDate: "May 2025",
       endDate: "Present",
-      // TODO: replace with 2-3 specific, measurable bullets about your Mastercard work
       responsibilities: [
-        "Building and shipping full-stack features across React and TypeScript front ends and Java and Spring Boot services.",
+        "Improved application performance by 30% by migrating legacy reporting systems to a modern Operational Reports platform.",
+        "Delivered full-stack features in React, TypeScript, Java, Spring Boot and Oracle SQL for report discovery, user access management, customer entitlements and multi-entity reporting.",
+        "Designed a React micro-frontend architecture (Module Federation) so an AI-powered chatbot ships independently inside the reporting app across test, pre-production and production.",
+        "Cut complex debugging time by 70 to 75% with AI-assisted root-cause analysis workflows built on GitHub Copilot and MCP.",
+        "Built an LLM root-cause agent on Claude that investigates incidents through read-only Splunk, Jenkins and Bitbucket MCP tools and returns structured findings with confidence labels.",
+        "Built a zero-dependency Node.js MCP server (11 tools) over 30+ repositories that traces code to PRs and Jira, maps cross-service impact and serves each repo's context to AI agents.",
+        "Started Context as Code, a team program that keeps AI-readable docs (API contracts, design decisions) in each repo, drafted by an LLM pipeline and kept current by a Jenkins PR check.",
+        "Built a deployment-intelligence portal solo (React 19, Spring Boot 4, Java 21, 100+ REST endpoints) that proves the exact commit running for 24 services across 4 environments, with release-readiness checks and Go/No-go verdicts.",
+        "Remediated open-source vulnerabilities in 4 services with zero regressions (3,800+ tests passing).",
       ],
-      techStacks: ["React", "TypeScript", "Java", "Spring Boot"],
+      techStacks: ["React", "TypeScript", "Java", "Spring Boot", "Oracle", "MCP", "Claude", "Jenkins", "Kubernetes", "Splunk"],
     },
     {
-      company: "Accenture, India",
+      company: "Accenture",
       location: "Pune, India",
-      role: "Application Development Analyst",
-      startDate: "September 2022",
+      role: "Application Development Analyst (promoted from Associate, 2022)",
+      startDate: "June 2021",
       endDate: "May 2025",
       responsibilities: [
-        "Knowledge Graph: designed RESTful APIs for complex queries and optimised database queries to speed up the application.",
-        "Redesigned key UI components and streamlined search, cutting search time; added backend data processing and caching to reduce load times.",
-        "Accenture AWS Business Group: built responsive Angular pages that let clients set up cloud infrastructure, including multi-step Reactive Forms with validation and API integration.",
-        "Built an enterprise search that cancels pending requests so only the latest call is processed, plus filters, sorting and status views with Angular Material.",
+        "Reduced search time from 7 seconds to 3 seconds by redesigning search and optimising database queries.",
+        "Raised user engagement and satisfaction by 25% by redesigning key UI components with instant search, filters and sorting.",
+        "Cut client infrastructure deployment time by 40% with Angular reactive-form pages for an AWS cloud-setup web app.",
+        "Built reusable Angular chart, map and table components for an Accenture UI library, with Jasmine and Karma unit tests.",
       ],
-      techStacks: ["Angular", "TypeScript", "REST APIs", "Node.js", "Angular Material"],
-    },
-    {
-      company: "Accenture, India",
-      location: "Bengaluru, India",
-      role: "Application Development Associate",
-      startDate: "June 2021",
-      endDate: "August 2022",
-      responsibilities: [
-        "Created reusable UI components such as charts, maps and tables for data visualisation in Accenture's Angular component library.",
-        "Raised code coverage with Jasmine and Karma unit tests, and refactored code flagged by SonarQube to cut complexity.",
-        "Cleared TechLeap by Accenture and became eligible for fast-track promotion.",
-      ],
-      techStacks: ["Angular", "Jasmine", "Karma", "SonarQube"],
+      techStacks: ["Angular", "TypeScript", "Angular Material", "REST APIs", "Jasmine", "Karma"],
     },
     {
       company: "Auxentios Technologies",
@@ -53,30 +47,18 @@ const Experience = () => {
       ],
       techStacks: ["React", "Jest", "Tailwind CSS"],
     },
-    {
-      company: "DRDO",
-      location: "Balasore, Odisha",
-      role: "Research project: classifying airborne objects",
-      startDate: "May 2019",
-      endDate: "June 2019",
-      responsibilities: [
-        "Applied machine learning to radar data (signal strength, acceleration, altitude, velocity), partitioning trajectories with a moving window.",
-        "Compared classifier models; a Decision Tree performed best at 99.69% accuracy.",
-      ],
-      techStacks: ["Python", "Machine Learning"],
-    },
   ];
 
   return (
     <div>
       <p>
-        I have <strong>5+ years of experience</strong> building scalable web
-        applications, from front ends in{" "}
-        <strong>React, TypeScript and Angular</strong> to backend services in{" "}
-        <strong>Java, Spring Boot and Node.js</strong>. Lately I'm focused on AI
-        engineering: putting LLM-powered features into real products. I like
-        owning problems end to end and working closely with the people who use
-        what I build.
+        I'm a full-stack engineer with <strong>5+ years of experience</strong>,
+        now at <strong>Mastercard</strong> on a global payments reporting
+        platform with 18,000+ users. I build product features in{" "}
+        <strong>React, TypeScript, Java and Spring Boot</strong>, and the{" "}
+        <strong>AI engineering</strong> tools around them: MCP servers, LLM
+        agents and context pipelines that cut complex debugging time by 70 to
+        75%.
       </p>
 
       <p>
