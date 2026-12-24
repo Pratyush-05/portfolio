@@ -21,7 +21,7 @@ export const experience = [
     location: "Pune, India",
     dates: "May 2025 to now",
     bullets: [
-      { id: "mc-perf", text: "Improved application performance by 30% by migrating legacy reporting systems to a modern Operational Reports platform." },
+      { id: "mc-perf", text: "Migrated legacy reporting systems to a modern Operational Reports platform, improving application performance by 30%." },
       { id: "mc-fullstack", text: "Shipped full-stack features in React, TypeScript, Java, Spring Boot and Oracle SQL: report discovery, user access management, customer entitlements and multi-entity reporting." },
       { id: "mc-mfe", text: "Designed a React micro-frontend architecture with Module Federation, so an AI chatbot ships independently inside the reporting app, from test through pre-production to production." },
       { id: "mc-debug", text: "Cut complex debugging time by 70 to 75% with AI-assisted root-cause workflows on GitHub Copilot and MCP." },
