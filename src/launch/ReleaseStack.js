@@ -27,7 +27,7 @@ const ReleaseStack = ({ releases }) => {
 
   return (
     <div className="stack">
-      <div className="stack-tabs" role="tablist" aria-label="Releases">
+      <div className="stack-tabs" role="tablist" aria-label="Roles">
         {releases.map((release, index) => (
           <button
             key={release.id}
@@ -65,7 +65,7 @@ const ReleaseStack = ({ releases }) => {
               onClick={front ? undefined : () => select(index, false)}
             >
               <div className="card-top">
-                <span className="card-tab">{release.tab}</span>
+                <span className="card-tab">{release.label}</span>
                 <span className="card-when">{release.when}</span>
               </div>
               <p className="card-company">{release.company}</p>
@@ -77,7 +77,7 @@ const ReleaseStack = ({ releases }) => {
               </ul>
               {front && (
                 <a className="card-link" href={`#${release.entry}`}>
-                  Full changelog entry
+                  See full role details
                 </a>
               )}
             </div>

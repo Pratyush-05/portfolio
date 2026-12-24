@@ -8,8 +8,11 @@ import Notes from "./Notes";
 import { goTo, useTheme } from "./theme";
 import "./launch.css";
 
-const KIND_LABEL = { added: "Added", improved: "Improved", fixed: "Fixed" };
-const TAGS = { mastercard: "Current", accenture: "Major", auxentios: "Beta" };
+const TAGS = {
+  mastercard: { label: "Current role", current: true },
+  accenture: { label: "Promoted in 2022" },
+  auxentios: { label: "Internship" },
+};
 
 const bulletText = (job, id) => job.bullets.find((b) => b.id === id).text;
 
@@ -59,15 +62,15 @@ const Launch = () => {
 
   const actions = useMemo(
     () => [
-      { id: "go-numbers", group: "Jump to", label: "By the numbers", run: () => goTo("numbers") },
-      { id: "go-new", group: "Jump to", label: "What's in 5", run: () => goTo("whats-new") },
-      { id: "go-modules", group: "Jump to", label: "Modules", keywords: "projects", run: () => goTo("modules") },
-      { id: "go-changelog", group: "Jump to", label: "Changelog", keywords: "experience work jobs", run: () => goTo("changelog") },
-      { id: "go-specs", group: "Jump to", label: "Tech specs", keywords: "skills education", run: () => goTo("specs") },
-      { id: "go-notes", group: "Jump to", label: "Release notes", keywords: "writing blog agent", run: () => goTo("notes") },
-      { id: "go-contact", group: "Jump to", label: "Get in touch", keywords: "contact hire email", run: () => goTo("get-started") },
+      { id: "go-numbers", group: "Jump to", label: "Key results", keywords: "numbers impact", run: () => goTo("numbers") },
+      { id: "go-new", group: "Jump to", label: "What I do", keywords: "strengths", run: () => goTo("whats-new") },
+      { id: "go-modules", group: "Jump to", label: "Selected projects", keywords: "projects work", run: () => goTo("modules") },
+      { id: "go-changelog", group: "Jump to", label: "Experience", keywords: "work jobs roles", run: () => goTo("changelog") },
+      { id: "go-specs", group: "Jump to", label: "Skills and education", keywords: "skills stack education", run: () => goTo("specs") },
+      { id: "go-notes", group: "Jump to", label: "Writing", keywords: "article case study agent", run: () => goTo("notes") },
+      { id: "go-contact", group: "Jump to", label: "Contact", keywords: "hire email phone", run: () => goTo("get-started") },
       { id: "copy-email", group: "Actions", label: "Copy email address", keywords: "contact mail", run: copyEmail },
-      { id: "resume", group: "Actions", label: "Open resume", keywords: "cv download", run: () => window.open(person.resume, "_blank", "noopener") },
+      { id: "resume", group: "Actions", label: "Download resume (PDF)", keywords: "cv download", run: () => window.open(person.resume, "_blank", "noopener") },
       {
         id: "theme",
         group: "Actions",
@@ -92,14 +95,14 @@ const Launch = () => {
       <header className="bar">
         <a className="bar-brand" href="#top" aria-label="Pratyush Purohit, back to top">
           <span className="brand-mark" aria-hidden="true">
-            P5
+            PP
           </span>
           <span className="brand-name">Pratyush Purohit</span>
         </a>
         <nav className="bar-nav" aria-label="Sections">
-          <a href="#changelog">Changelog</a>
-          <a href="#modules">Modules</a>
-          <a href="#notes">Release notes</a>
+          <a href="#changelog">Experience</a>
+          <a href="#modules">Projects</a>
+          <a href="#notes">Writing</a>
         </nav>
         <div className="bar-tools">
           <button
@@ -121,7 +124,7 @@ const Launch = () => {
             <span className="theme-icon" aria-hidden="true" />
           </button>
           <a className="btn btn-primary btn-small" href="#get-started">
-            Get in touch
+            Contact
           </a>
         </div>
       </header>
@@ -130,23 +133,24 @@ const Launch = () => {
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
             <a className="announce" href="#notes">
-              <span className="announce-tag">New</span>
-              <span>The agent that cut our debugging time by 70 to 75%</span>
+              <span className="announce-tag">Case study</span>
+              <span>How an LLM agent cut debugging time by 70 to 75%</span>
             </a>
             <h1 id="hero-title" className="hero-title">
-              Pratyush Purohit 5
+              Pratyush Purohit
             </h1>
-            <p className="hero-pitch">Ships the product. Builds the agents that debug it.</p>
+            <p className="hero-pitch">Full-stack engineer: React, TypeScript, Java, Spring Boot and AI engineering.</p>
             <p className="hero-intro" id="intro">
-              Five years of React, TypeScript, Java and Spring Boot. At Mastercard in Pune, I build a global payments
-              reporting platform with 18,000+ users, plus the MCP servers and LLM agents that help the team debug it.
+              Software Engineer II at Mastercard with 5+ years of experience. I build features for a global payments
+              reporting platform with 18,000+ users, and the LLM agents and MCP tooling that cut our complex debugging
+              time by 70 to 75%.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#get-started">
-                Get in touch
+                Contact me
               </a>
-              <a className="btn btn-ghost" href="#changelog">
-                Read the changelog
+              <a className="btn btn-ghost" href={person.resume} target="_blank" rel="noreferrer">
+                Download resume
               </a>
             </div>
             <p className="hero-status">
@@ -159,7 +163,7 @@ const Launch = () => {
 
         <section className="numbers" id="numbers" aria-labelledby="numbers-title">
           <h2 id="numbers-title" className="sr-only">
-            By the numbers
+            Key results
           </h2>
           <ul className="stats">
             {stats.map((stat) => (
@@ -171,10 +175,10 @@ const Launch = () => {
               </li>
             ))}
           </ul>
-          <p className="numbers-note">Click any number to see where it comes from.</p>
+          <p className="numbers-note">Each figure links to the role where it was achieved.</p>
         </section>
 
-        <Section id="whats-new" title="What's in 5" intro="Six things that ship in every release.">
+        <Section id="whats-new" title="What I do" intro="The areas I work across, with results from each.">
           <ul className="bento">
             {features.map((f) => (
               <li key={f.id} className={`tile${f.size ? ` tile-${f.size}` : ""}`}>
@@ -187,8 +191,8 @@ const Launch = () => {
 
         <Section
           id="modules"
-          title="Modules"
-          intro="Four run inside Mastercard, so their code stays private. Two are open source, so have a look."
+          title="Selected projects"
+          intro="The first four are internal to Mastercard, so their code is not public. The last two are on GitHub."
         >
           <ul className="modules">
             {projects.map((p) => (
@@ -210,7 +214,7 @@ const Launch = () => {
                 )}
                 {p.writeup && (
                   <a className="module-link" href="#notes">
-                    Read how it works
+                    Read the case study
                   </a>
                 )}
               </li>
@@ -218,12 +222,12 @@ const Launch = () => {
           </ul>
         </Section>
 
-        <Section id="changelog" title="Changelog" intro="Three companies, written up like release notes.">
+        <Section id="changelog" title="Experience" intro="5+ years across product engineering, enterprise web apps and AI tooling.">
           <ol className="releases">
             {experience.map((job) => (
               <li key={job.id} className="release" id={`changelog-${job.id}`}>
                 <div className="release-meta">
-                  <span className={`tag tag-${TAGS[job.id].toLowerCase()}`}>{TAGS[job.id]}</span>
+                  <span className={`tag${TAGS[job.id].current ? " tag-current" : ""}`}>{TAGS[job.id].label}</span>
                   <p className="release-date">{job.dates}</p>
                 </div>
                 <div className="release-body">
@@ -231,18 +235,15 @@ const Launch = () => {
                   <p className="release-role">
                     {job.role}, {job.location}
                   </p>
-                  {changes[job.id].map((group) => (
-                    <div className="change" key={group.kind}>
-                      <h4 className={`change-kind kind-${group.kind}`}>{KIND_LABEL[group.kind]}</h4>
-                      <ul>
-                        {group.ids.map((id) => (
-                          <li key={id} id={id}>
-                            {bulletText(job, id)}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+                  <div className="change">
+                    <ul>
+                      {changes[job.id].map((id) => (
+                        <li key={id} id={id}>
+                          {bulletText(job, id)}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                   <ul className="chips" aria-label="Built with">
                     {job.stack.map((s) => (
                       <li key={s}>{s}</li>
@@ -254,7 +255,7 @@ const Launch = () => {
           </ol>
         </Section>
 
-        <Section id="specs" title="Tech specs" intro="What I build with, and where I learned it.">
+        <Section id="specs" title="Skills and education">
           <dl className="specs">
             {skills.map((s) => (
               <div className="spec" key={s.group}>
@@ -275,14 +276,14 @@ const Launch = () => {
           </dl>
         </Section>
 
-        <Section id="notes" title="Release notes" intro="A closer look at the build behind the 70 to 75%.">
+        <Section id="notes" title="Writing" intro="A case study from my work at Mastercard.">
           <Notes />
         </Section>
 
         <section className="start" id="get-started" aria-labelledby="start-title">
-          <h2 id="start-title">Get started with Pratyush 5</h2>
+          <h2 id="start-title">Contact</h2>
           <p className="start-intro">
-            Hiring for a senior full-stack or AI engineering role? Email gets the fastest reply.
+            I'm open to senior full-stack and AI engineering roles. Email is the fastest way to reach me, and my resume has the full details.
           </p>
           <div className="start-primary">
             <a className="start-email" href={`mailto:${person.email}`}>
@@ -321,7 +322,7 @@ const Launch = () => {
             </li>
           </ul>
           <p className="start-aside">
-            Off the clock, I co-founded{" "}
+            Outside work, I co-founded{" "}
             <a href={person.oddball} target="_blank" rel="noreferrer">
               The Oddball
             </a>
@@ -332,9 +333,9 @@ const Launch = () => {
       </main>
 
       <footer className="foot">
-        <p>Pratyush Purohit 5. Designed and built in Pune.</p>
+        <p>Pratyush Purohit, Pune, India. Designed and built with React.</p>
         <p>
-          Press <kbd>{shortcut}</kbd> to jump anywhere.
+          Press <kbd>{shortcut}</kbd> to search this page.
         </p>
       </footer>
 

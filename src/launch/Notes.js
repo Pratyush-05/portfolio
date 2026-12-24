@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 const choices = [
-  ["Read-only tools.", "The agent can look but never touch. That made it safe to point at production data, and easy to get approved."],
+  ["Read-only tools.", "The agent can read but never change anything. That made it safe to use on production data and straightforward to get approved."],
   ["Evidence before conclusions.", "Every claim points to the log line, build or commit behind it, so an engineer can check it instead of trusting it."],
   ["Confidence labels.", "The agent says how sure it is. A low-confidence finding is still a useful lead, and nobody mistakes a guess for a fact."],
   ["Structured output.", "Every report has the same shape, so it reads the same each time and can feed other tools."],
@@ -14,17 +14,17 @@ const Notes = () => {
   return (
     <article className="notes-article">
       <h3 className="notes-title">How I cut debugging time by 70 to 75% with an LLM root-cause agent</h3>
-      <p className="notes-date">December 2026</p>
+      <p className="notes-date">Case study, December 2026</p>
       <p>
         On a large payments reporting platform, the slow part of a production issue was never the
         fix. It was finding the cause. An engineer would jump between logs, build history and recent
-        code changes, holding the whole picture in their head, and a hard issue could eat most of a
+        code changes, holding the whole picture in their head, and a hard issue could take most of a
         day.
       </p>
 
       <div id="notes-body" className="notes-body" hidden={!open}>
         <p>
-          So I built an assistant to do that first sweep: gather the evidence, connect it, and hand
+          I built an agent to do that first pass: gather the evidence, connect it, and hand
           back a short report an engineer can check in minutes.
         </p>
         <h4>What it does</h4>
