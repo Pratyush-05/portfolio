@@ -1,0 +1,188 @@
+.trace {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 10px 10px 0 var(--marigold);
+}
+
+.trace-head {
+  margin-bottom: 1rem;
+}
+
+.trace-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.trace-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--paper-dim);
+}
+
+.trace-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.trace-q {
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--paper-line);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.trace-q:hover {
+  border-color: var(--marigold);
+}
+
+.trace-q[aria-pressed="true"] {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.trace-log {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  border-top: 1px solid var(--paper-line);
+  padding-top: 1rem;
+  min-height: 17.5rem;
+}
+
+.trace-call {
+  margin: 0 0 0.75rem;
+  color: var(--paper);
+  word-break: break-word;
+}
+
+.trace-prompt {
+  color: var(--marigold);
+}
+
+.trace-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--marigold);
+}
+
+.trace-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trace-finding {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--paper-line);
+  animation: trace-in 260ms ease-out both;
+}
+
+.trace-check {
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.trace-text {
+  color: var(--paper);
+}
+
+.trace-cite {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--marigold);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trace-cite:hover {
+  color: var(--paper);
+}
+
+.trace-verdict {
+  margin: 0.75rem 0 0;
+  color: var(--paper-dim);
+}
+
+.trace-verdict.is-done {
+  color: var(--signal);
+}
+
+.trace :focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+}
+
+@keyframes trace-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .trace {
+    padding: 1.1rem;
+    box-shadow: 6px 6px 0 var(--marigold);
+  }
+
+  .trace-questions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -1.1rem;
+    padding-right: 1.1rem;
+    scrollbar-width: none;
+  }
+
+  .trace-q {
+    white-space: nowrap;
+  }
+
+  .trace-log {
+    font-size: 0.8rem;
+    min-height: 19rem;
+  }
+
+  .trace-finding {
+    grid-template-columns: 1.6rem 1fr;
+  }
+
+  .trace-cite {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-finding {
+    animation: none;
+  }
+}
