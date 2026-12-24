@@ -4,16 +4,29 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f5f4f8" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Martian+Mono:wght@400;500&display=swap"
+    />
     <meta
       name="description"
-      content="Pratyush Purohit, full-stack engineer at Mastercard in Pune. React, TypeScript, Java, Spring Boot, MCP servers and LLM agents."
+      content="Pratyush Purohit, full-stack engineer at Mastercard in Pune with 5+ years in React, TypeScript, Java and Spring Boot, plus LLM agents and MCP tooling. Open to senior roles."
     />
     <link rel="canonical" href="https://pratyush-purohit.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pratyush-purohit.vercel.app/" />
-    <meta property="og:title" content="Pratyush Purohit | Full-stack Engineer" />
-    <meta property="og:description" content="Full-stack engineer at Mastercard. React, TypeScript, Java, Spring Boot and AI engineering." />
+    <meta property="og:title" content="Pratyush Purohit | Full-stack Engineer, React, Java and AI" />
+    <meta property="og:description" content="Software Engineer II at Mastercard with 5+ years in React, TypeScript, Java and Spring Boot, and AI agents that cut debugging time by 70 to 75%." />
     <!-- TODO: add a 1200x630 preview image to public/ and uncomment -->
     <!-- <meta property="og:image" content="https://pratyush-purohit.vercel.app/og-image.png" /> -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -32,7 +45,7 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>Pratyush Purohit | Full-stack Engineer</title>
+    <title>Pratyush Purohit | Full-stack Engineer, React, Java and AI</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
