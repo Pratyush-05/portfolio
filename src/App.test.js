@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("shows the launch page with its release cards", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Pratyush Purohit 5");
+  expect(screen.getByRole("tab", { name: "Current" })).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByRole("heading", { name: "Changelog" })).toBeInTheDocument();
 });

@@ -4,7 +4,20 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f5f4f8" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Martian+Mono:wght@400;500&display=swap"
+    />
     <meta
       name="description"
       content="Pratyush Purohit, full-stack engineer at Mastercard in Pune. React, TypeScript, Java, Spring Boot, MCP servers and LLM agents."
@@ -13,7 +26,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pratyush-purohit.vercel.app/" />
     <meta property="og:title" content="Pratyush Purohit | Full-stack Engineer" />
-    <meta property="og:description" content="Full-stack engineer at Mastercard. React, TypeScript, Java, Spring Boot and AI engineering." />
+    <meta property="og:description" content="Full-stack engineer at Mastercard who builds products in React, TypeScript, Java and Spring Boot, and the AI agents that help debug them." />
     <!-- TODO: add a 1200x630 preview image to public/ and uncomment -->
     <!-- <meta property="og:image" content="https://pratyush-purohit.vercel.app/og-image.png" /> -->
     <meta name="twitter:card" content="summary_large_image" />
