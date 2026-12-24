@@ -185,6 +185,21 @@ strong {
   margin-bottom: 0px;
 }
 
+.availability {
+  display: inline-block;
+  margin: 0.25rem 0 1rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #570e40;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #570e40;
+}
+
+.about-extra a {
+  color: inherit;
+}
+
 .tagline {
   text-align: left;
   margin-top: -0.5rem;

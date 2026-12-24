@@ -7,10 +7,12 @@ const Contact = () => {
   return (
     <div className="contact">
       <p>
-        <FaPhoneAlt className="contact-icon" /> +91 9937392096
+        <FaPhoneAlt className="contact-icon" />
+        <a href="tel:+919937392096">+91 9937392096</a>
       </p>
       <p>
-        <FaEnvelope className="contact-icon" /> purohit.pratyush05@gmail.com
+        <FaEnvelope className="contact-icon" />
+        <a href="mailto:purohit.pratyush05@gmail.com">purohit.pratyush05@gmail.com</a>
       </p>
       <p>
         <FaMapMarkerAlt className="contact-icon" /> Pune, India

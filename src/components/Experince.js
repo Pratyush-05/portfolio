@@ -61,20 +61,6 @@ const Experience = () => {
         75%.
       </p>
 
-      <p>
-        I co-founded{" "}
-        <strong>
-          <a href="https://www.instagram.com/the.odd.ball_/" target="_blank" rel="noopener noreferrer">The Oddball</a>
-        </strong>
-        , indulging my passion for research and infographics. This platform
-        explores important issues, presenting information through visually
-        compelling, opinion-driven infographics sparking thought-provoking
-        conversations.
-      </p>
-      <p>
-        When I'm not coding or researching, I'm reading, playing competitive
-        badminton or following the markets.
-      </p>
       {workExperiences.map((experience, index) => (
         <WorkExperience
           key={index}
@@ -87,6 +73,14 @@ const Experience = () => {
           techStacks={experience.techStacks}
         />
       ))}
+      <p className="about-extra">
+        Outside work, I co-founded{" "}
+        <strong>
+          <a href="https://www.instagram.com/the.odd.ball_/" target="_blank" rel="noopener noreferrer">The Oddball</a>
+        </strong>
+        , an Instagram page of research-driven infographics on current issues.
+        I also read, play competitive badminton and follow the markets.
+      </p>
     </div>
   );
 };

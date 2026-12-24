@@ -18,6 +18,7 @@ const Home = () => {
           <h1 className="name">Pratyush Purohit</h1>
           <h2 className="designation">Full-stack Engineer</h2>
           <p className="tagline">React · TypeScript · Java · Spring Boot · AI Engineering</p>
+          <p className="availability">Open to senior full-stack and AI engineering roles</p>
           <Contact />
 
           <p className=" left-desc">

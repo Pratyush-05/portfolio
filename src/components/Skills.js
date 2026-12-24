@@ -2,13 +2,12 @@ import React from 'react';
 import './Skills.css';
 
 const skillGroups = [
-  { title: 'AI Engineering', items: ['Claude Code', 'GitHub Copilot', 'Model Context Protocol (MCP)', 'FastMCP', 'LLM Agents', 'Context Engineering'] },
-  { title: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML', 'CSS'] },
-  { title: 'Front-End', items: ['React', 'Angular', 'Micro-Frontends (Module Federation)', 'Angular Material', 'Vite'] },
-  { title: 'Back-End', items: ['Spring Boot', 'Node.js', 'Microservices', 'REST APIs', 'WebSockets'] },
-  { title: 'Databases', items: ['Oracle', 'MongoDB', 'Flyway'] },
-  { title: 'DevOps & Monitoring', items: ['Jenkins', 'Kubernetes', 'Artifactory', 'Bitbucket', 'Splunk', 'Vercel'] },
-  { title: 'Testing & Security', items: ['JUnit', 'Mockito', 'Vitest', 'Playwright', 'Checkmarx One', 'SonarQube'] },
+  { title: 'AI Engineering', items: ['Claude Code', 'Model Context Protocol (MCP)', 'LLM Agents', 'Context Engineering', 'GitHub Copilot'] },
+  { title: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'SQL'] },
+  { title: 'Front-End', items: ['React', 'Angular', 'Micro-Frontends (Module Federation)'] },
+  { title: 'Back-End', items: ['Spring Boot', 'Node.js', 'Microservices', 'REST APIs'] },
+  { title: 'Data', items: ['Oracle', 'MongoDB'] },
+  { title: 'DevOps & Quality', items: ['Jenkins', 'Kubernetes', 'Splunk', 'JUnit', 'Playwright', 'SonarQube'] },
 ];
 
 const Skills = () => (
