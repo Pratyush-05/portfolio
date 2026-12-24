@@ -236,6 +236,8 @@ kbd {
   color: var(--on-accent);
   font-weight: 600;
   font-size: 0.8rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hero-title {
