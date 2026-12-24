@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 
 const choices = [
-  ["Read-only tools.", "The agent can look but never change anything. That made it safe to point at production data and easy to get approved."],
-  ["Evidence before conclusions.", "Every claim in the report points to the log line, build or commit it came from, so an engineer can verify it instead of trusting it."],
-  ["Confidence labels.", "The agent says how sure it is. A low-confidence finding is still useful as a lead, and it stops anyone treating a guess as a fact."],
-  ["Structured output.", "The report has a fixed shape, so it reads the same every time and can feed other tools."],
-  ["The engineer decides.", "The agent narrows the search. A person still confirms the cause and makes the fix."],
+  ["Read-only tools.", "The agent can look but never touch. That made it safe to point at production data, and easy to get approved."],
+  ["Evidence before conclusions.", "Every claim points to the log line, build or commit behind it, so an engineer can check it instead of trusting it."],
+  ["Confidence labels.", "The agent says how sure it is. A low-confidence finding is still a useful lead, and nobody mistakes a guess for a fact."],
+  ["Structured output.", "Every report has the same shape, so it reads the same each time and can feed other tools."],
+  ["The engineer decides.", "The agent narrows the search. A person confirms the cause and ships the fix."],
 ];
 
 const Notes = () => {
@@ -14,18 +14,18 @@ const Notes = () => {
   return (
     <article className="notes-article">
       <h3 className="notes-title">How I cut debugging time by 70 to 75% with an LLM root-cause agent</h3>
-      <p className="notes-date">Written in December 2026</p>
+      <p className="notes-date">December 2026</p>
       <p>
-        On a large payments reporting platform, the slowest part of fixing a production issue was
-        never the fix. It was finding the cause. An engineer would jump between logs, build history
-        and recent code changes, holding the whole picture in their head, and a hard issue could
-        take most of a day.
+        On a large payments reporting platform, the slow part of a production issue was never the
+        fix. It was finding the cause. An engineer would jump between logs, build history and recent
+        code changes, holding the whole picture in their head, and a hard issue could eat most of a
+        day.
       </p>
 
       <div id="notes-body" className="notes-body" hidden={!open}>
         <p>
-          I wanted an assistant that does that first sweep for us: gather the evidence, connect it,
-          and hand back a short report that an engineer can check in minutes.
+          So I built an assistant to do that first sweep: gather the evidence, connect it, and hand
+          back a short report an engineer can check in minutes.
         </p>
         <h4>What it does</h4>
         <p>
@@ -63,7 +63,7 @@ const Notes = () => {
         aria-controls="notes-body"
         onClick={() => setOpen(!open)}
       >
-        {open ? "Show less" : "Read the whole piece"}
+        {open ? "Show less" : "Read the full write-up"}
       </button>
     </article>
   );

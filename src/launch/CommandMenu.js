@@ -73,7 +73,7 @@ const CommandMenu = ({ open, onClose, actions }) => {
           type="text"
           autoComplete="off"
           spellCheck="false"
-          placeholder="Jump to a section, copy the email, switch theme"
+          placeholder="Search sections and actions"
           role="combobox"
           aria-expanded="true"
           aria-controls="cmd-list"

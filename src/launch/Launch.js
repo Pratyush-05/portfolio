@@ -65,9 +65,9 @@ const Launch = () => {
       { id: "go-changelog", group: "Jump to", label: "Changelog", keywords: "experience work jobs", run: () => goTo("changelog") },
       { id: "go-specs", group: "Jump to", label: "Tech specs", keywords: "skills education", run: () => goTo("specs") },
       { id: "go-notes", group: "Jump to", label: "Release notes", keywords: "writing blog agent", run: () => goTo("notes") },
-      { id: "go-contact", group: "Jump to", label: "Get started", keywords: "contact hire", run: () => goTo("get-started") },
+      { id: "go-contact", group: "Jump to", label: "Get in touch", keywords: "contact hire email", run: () => goTo("get-started") },
       { id: "copy-email", group: "Actions", label: "Copy email address", keywords: "contact mail", run: copyEmail },
-      { id: "resume", group: "Actions", label: "Open resume (PDF)", keywords: "cv download", run: () => window.open(person.resume, "_blank", "noopener") },
+      { id: "resume", group: "Actions", label: "Open resume", keywords: "cv download", run: () => window.open(person.resume, "_blank", "noopener") },
       {
         id: "theme",
         group: "Actions",
@@ -121,7 +121,7 @@ const Launch = () => {
             <span className="theme-icon" aria-hidden="true" />
           </button>
           <a className="btn btn-primary btn-small" href="#get-started">
-            Get started
+            Get in touch
           </a>
         </div>
       </header>
@@ -131,20 +131,19 @@ const Launch = () => {
           <div className="hero-copy">
             <a className="announce" href="#notes">
               <span className="announce-tag">New</span>
-              <span>Read how the LLM root-cause agent works</span>
+              <span>The agent that cut our debugging time by 70 to 75%</span>
             </a>
             <h1 id="hero-title" className="hero-title">
               Pratyush Purohit 5
             </h1>
-            <p className="hero-pitch">The full-stack engineer, now with AI agents built in.</p>
+            <p className="hero-pitch">Ships the product. Builds the agents that debug it.</p>
             <p className="hero-intro" id="intro">
-              Five years of shipping React, TypeScript, Java and Spring Boot. Now at Mastercard in Pune, on a global
-              payments reporting platform with 18,000+ users, and on the MCP servers and LLM agents that help the team
-              debug it.
+              Five years of React, TypeScript, Java and Spring Boot. At Mastercard in Pune, I build a global payments
+              reporting platform with 18,000+ users, plus the MCP servers and LLM agents that help the team debug it.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#get-started">
-                Get started
+                Get in touch
               </a>
               <a className="btn btn-ghost" href="#changelog">
                 Read the changelog
@@ -172,10 +171,10 @@ const Launch = () => {
               </li>
             ))}
           </ul>
-          <p className="numbers-note">Every figure links to the line it comes from.</p>
+          <p className="numbers-note">Click any number to see where it comes from.</p>
         </section>
 
-        <Section id="whats-new" title="What's in 5" intro="Five years in, this is what ships in every release.">
+        <Section id="whats-new" title="What's in 5" intro="Six things that ship in every release.">
           <ul className="bento">
             {features.map((f) => (
               <li key={f.id} className={`tile${f.size ? ` tile-${f.size}` : ""}`}>
@@ -189,7 +188,7 @@ const Launch = () => {
         <Section
           id="modules"
           title="Modules"
-          intro="The first four run inside Mastercard, so their code isn't public. The last two are open source."
+          intro="Four run inside Mastercard, so their code stays private. Two are open source, so have a look."
         >
           <ul className="modules">
             {projects.map((p) => (
@@ -206,12 +205,12 @@ const Launch = () => {
                 </ul>
                 {p.link && (
                   <a className="module-link" href={p.link} target="_blank" rel="noreferrer">
-                    View the code on GitHub
+                    View code on GitHub
                   </a>
                 )}
                 {p.writeup && (
                   <a className="module-link" href="#notes">
-                    Read the release notes
+                    Read how it works
                   </a>
                 )}
               </li>
@@ -219,7 +218,7 @@ const Launch = () => {
           </ul>
         </Section>
 
-        <Section id="changelog" title="Changelog" intro="Every role so far, written the way release notes are.">
+        <Section id="changelog" title="Changelog" intro="Three companies, written up like release notes.">
           <ol className="releases">
             {experience.map((job) => (
               <li key={job.id} className="release" id={`changelog-${job.id}`}>
@@ -255,7 +254,7 @@ const Launch = () => {
           </ol>
         </Section>
 
-        <Section id="specs" title="Tech specs">
+        <Section id="specs" title="Tech specs" intro="What I build with, and where I learned it.">
           <dl className="specs">
             {skills.map((s) => (
               <div className="spec" key={s.group}>
@@ -276,14 +275,14 @@ const Launch = () => {
           </dl>
         </Section>
 
-        <Section id="notes" title="Release notes">
+        <Section id="notes" title="Release notes" intro="A closer look at the build behind the 70 to 75%.">
           <Notes />
         </Section>
 
         <section className="start" id="get-started" aria-labelledby="start-title">
           <h2 id="start-title">Get started with Pratyush 5</h2>
           <p className="start-intro">
-            Hiring for a senior full-stack or AI engineering role? Email is the fastest way to reach me.
+            Hiring for a senior full-stack or AI engineering role? Email gets the fastest reply.
           </p>
           <div className="start-primary">
             <a className="start-email" href={`mailto:${person.email}`}>
@@ -322,18 +321,18 @@ const Launch = () => {
             </li>
           </ul>
           <p className="start-aside">
-            Outside work, I co-founded{" "}
+            Off the clock, I co-founded{" "}
             <a href={person.oddball} target="_blank" rel="noreferrer">
               The Oddball
             </a>
-            , an Instagram page of research-driven infographics on current issues. I also read, play competitive
-            badminton and follow the markets.
+            , an Instagram page of research-driven infographics on current issues. I also play competitive
+            badminton, read and follow the markets.
           </p>
         </section>
       </main>
 
       <footer className="foot">
-        <p>Pratyush Purohit 5. Built in Pune with React.</p>
+        <p>Pratyush Purohit 5. Designed and built in Pune.</p>
         <p>
           Press <kbd>{shortcut}</kbd> to jump anywhere.
         </p>

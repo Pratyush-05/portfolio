@@ -77,7 +77,7 @@ const ReleaseStack = ({ releases }) => {
               </ul>
               {front && (
                 <a className="card-link" href={`#${release.entry}`}>
-                  See the full changelog entry
+                  Full changelog entry
                 </a>
               )}
             </div>
