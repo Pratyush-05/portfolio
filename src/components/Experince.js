@@ -3,22 +3,30 @@ import WorkExperience from "./WorkExperience";
 const Experience = () => {
   const workExperiences = [
     {
+      company: "Mastercard",
+      location: "Pune, India",
+      role: "Software Engineer II",
+      startDate: "May 2025",
+      endDate: "Present",
+      // TODO: replace with 2-3 specific, measurable bullets about your Mastercard work
+      responsibilities: [
+        "Building and shipping full-stack features across React and TypeScript front ends and Java and Spring Boot services.",
+      ],
+      techStacks: ["React", "TypeScript", "Java", "Spring Boot"],
+    },
+    {
       company: "Accenture, India",
       location: "Pune, India",
       role: "Application Development Analyst",
       startDate: "September 2022",
-      endDate: "Present",
+      endDate: "May 2025",
       responsibilities: [
-        "Working as an Angular web developer to build responsive web pages for Accenture AWS Business Group (AABG) to help clients become cloud-native by enabling them to set up cloud infrastructure through the web application.",
-        "Integrated APIs and used Reactive forms to create multi-step forms to fetch inputs, apply validations, and send the entered value to the backend.",
-        "Created pages having features like instant search (using Pipes), applying filters, sorting, and displaying status by manipulating components of the Angular Material UI library and writing logic in TypeScript.",
+        "Knowledge Graph: designed RESTful APIs for complex queries and optimised database queries to speed up the application.",
+        "Redesigned key UI components and streamlined search, cutting search time; added backend data processing and caching to reduce load times.",
+        "Accenture AWS Business Group: built responsive Angular pages that let clients set up cloud infrastructure, including multi-step Reactive Forms with validation and API integration.",
+        "Built an enterprise search that cancels pending requests so only the latest call is processed, plus filters, sorting and status views with Angular Material.",
       ],
-      techStacks: [
-        "Angular",
-        "Reactive Forms",
-        "Angular Material",
-        "TypeScript",
-      ],
+      techStacks: ["Angular", "TypeScript", "REST APIs", "Node.js", "Angular Material"],
     },
     {
       company: "Accenture, India",
@@ -27,36 +35,33 @@ const Experience = () => {
       startDate: "June 2021",
       endDate: "August 2022",
       responsibilities: [
-        "Created reusable UI components such as charts, maps, tables and other graphical representations for data visualization using Angular to build a component library for Accenture.",
-        "Wrote unit test cases using Jasmine and Karma to increase code coverage.",
-        "Analysed SonarQube reports and refactored code to resolve code smells and security hotspots to improve code quality and decrease code complexity.",
-        "Cleared TechLeap by Accenture and was eligible for fast-track promotion.",
+        "Created reusable UI components such as charts, maps and tables for data visualisation in Accenture's Angular component library.",
+        "Raised code coverage with Jasmine and Karma unit tests, and refactored code flagged by SonarQube to cut complexity.",
+        "Cleared TechLeap by Accenture and became eligible for fast-track promotion.",
       ],
       techStacks: ["Angular", "Jasmine", "Karma", "SonarQube"],
     },
     {
-      company: "Auxentious Technologies",
+      company: "Auxentios Technologies",
       location: "Bhubaneswar, Odisha",
-      role: "Front-end Developer",
+      role: "Front-end Intern",
       startDate: "January 2021",
       endDate: "April 2021",
       responsibilities: [
-        "Involved in building the front-end application for the company using React.",
-        "Worked with the UX team to analyse and understand business requirements and converted the same into UI application.",
-        "Collaborated with the Backend team to create JSON schema and integrate API with UI.",
+        "Built the company's front-end application in React, turning UX and business requirements into UI.",
+        "Worked with the backend team to define JSON schemas and integrate APIs with the UI.",
       ],
       techStacks: ["React", "Jest", "Tailwind CSS"],
     },
     {
       company: "DRDO",
       location: "Balasore, Odisha",
-      role: "Project: Classify Different Air-Borne Objects",
+      role: "Research project: classifying airborne objects",
       startDate: "May 2019",
       endDate: "June 2019",
       responsibilities: [
-        "The classification was done by applying machine learning algorithms to data received from radars.",
-        "Parameters such as signal strength, acceleration, altitude and velocity were considered. Partitioning of the trajectory was done using the moving window concept.",
-        "The accuracy rates of the classifier models were noted. It was concluded that the best model for such data is the Decision Tree (Accuracy: 99.69%)",
+        "Applied machine learning to radar data (signal strength, acceleration, altitude, velocity), partitioning trajectories with a moving window.",
+        "Compared classifier models; a Decision Tree performed best at 99.69% accuracy.",
       ],
       techStacks: ["Python", "Machine Learning"],
     },
@@ -65,18 +70,19 @@ const Experience = () => {
   return (
     <div>
       <p>
-        I have <strong>3 years of experience</strong> in developing scalable and
-        robust web applications. I have extensive experience in building
-        responsive web applications using{" "}
-        <strong>Angular, ReactJS, Javascript</strong>. I like to collaborate
-        closely with clients to understand their requirements and translate them
-        into efficient and user-friendly applications.
+        I have <strong>5+ years of experience</strong> building scalable web
+        applications, from front ends in{" "}
+        <strong>React, TypeScript and Angular</strong> to backend services in{" "}
+        <strong>Java, Spring Boot and Node.js</strong>. Lately I'm focused on AI
+        engineering: putting LLM-powered features into real products. I like
+        owning problems end to end and working closely with the people who use
+        what I build.
       </p>
 
       <p>
         I co-founded{" "}
         <strong>
-          <a href="https://www.instagram.com/the.odd.ball_/"> The Oddball</a>
+          <a href="https://www.instagram.com/the.odd.ball_/" target="_blank" rel="noopener noreferrer">The Oddball</a>
         </strong>
         , indulging my passion for research and infographics. This platform
         explores important issues, presenting information through visually
@@ -84,8 +90,8 @@ const Experience = () => {
         conversations.
       </p>
       <p>
-        When not coding or researching, I like to delve into books, competitive
-        badminton, stock trading.
+        When I'm not coding or researching, I'm reading, playing competitive
+        badminton or following the markets.
       </p>
       {workExperiences.map((experience, index) => (
         <WorkExperience

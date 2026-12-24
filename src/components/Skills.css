@@ -38,16 +38,14 @@
 @media (max-width: 768px) {
   .skills-container {
     margin: 0 0.5rem;
-    overflow-x: scroll;
-    -webkit-overflow-scrolling: touch;
   }
 
-  .skills-row {
-    display: flex;
-    transition: transform 0.3s ease-out; /* Updated transition */
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 8px;
   }
 
   .skill-cell {
-    flex: 0 0 33.33%;
+    padding: 10px;
   }
 }

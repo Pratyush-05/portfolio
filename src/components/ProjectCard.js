@@ -9,7 +9,7 @@ const ProjectCard = ({ title, description, techStacks, projectLink }) => {
       <div className="project-header">
         <h3 className="project-title">{title}</h3>
         {projectLink && (
-          <a href={projectLink} target="_blank" rel="noopener noreferrer">
+          <a href={projectLink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title}`}>
             <FiArrowUpRight className="project-link-icon" />
           </a>
         )}
