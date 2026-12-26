@@ -64,7 +64,7 @@ const CommandMenu = ({ open, onClose, actions }) => {
     >
       <div className="cmd-panel">
         <label className="sr-only" htmlFor="cmd-input">
-          Type a command or a section
+          Type a page, section or action
         </label>
         <input
           ref={input}
@@ -73,7 +73,7 @@ const CommandMenu = ({ open, onClose, actions }) => {
           type="text"
           autoComplete="off"
           spellCheck="false"
-          placeholder="Search sections and actions"
+          placeholder="Search pages and actions"
           role="combobox"
           aria-expanded="true"
           aria-controls="cmd-list"
@@ -108,7 +108,7 @@ const CommandMenu = ({ open, onClose, actions }) => {
           })}
           {!results.length && (
             <li className="cmd-empty" role="presentation">
-              Nothing matches. Try "changelog" or "email".
+              Nothing matches. Try "experience" or "email".
             </li>
           )}
         </ul>

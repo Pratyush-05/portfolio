@@ -1,12 +1,20 @@
 /* Page frame */
 .page {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
 main {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--gutter);
+}
+
+main:focus {
+  outline: none;
 }
 
 .skip {
@@ -151,6 +159,12 @@ kbd {
 
 .bar-nav a:hover {
   color: var(--ink);
+}
+
+.bar-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 2px 0 var(--accent);
 }
 
 .bar-tools {
@@ -510,6 +524,37 @@ kbd {
   color: var(--ink-3);
 }
 
+/* Page heading */
+.page-head {
+  max-width: 44rem;
+  padding: clamp(3rem, 9vh, 6rem) 0 0;
+}
+
+.page-head h1 {
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.page-head p {
+  margin-top: 1.25rem;
+  color: var(--ink-2);
+  font-size: 1.15rem;
+  scroll-margin-top: 5rem;
+}
+
+.missing .hero-actions {
+  margin-top: 2rem;
+}
+
+.missing code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
 /* Sections */
 .section {
   padding: clamp(3rem, 7vh, 5rem) 0 0;
@@ -530,6 +575,16 @@ kbd {
 
 .section-intro {
   margin-top: 0.75rem;
+  color: var(--ink-2);
+  font-size: 1.05rem;
+}
+
+.section-more {
+  margin-top: 1.5rem;
+}
+
+.prose {
+  max-width: 42rem;
   color: var(--ink-2);
   font-size: 1.05rem;
 }
@@ -780,8 +835,8 @@ kbd {
   color: var(--ink-3);
 }
 
-.change li:target,
-.module:target {
+.change li.is-target,
+.module.is-target {
   background: color-mix(in srgb, var(--accent) 34%, transparent);
   outline: none;
 }
@@ -852,18 +907,17 @@ kbd {
   margin-bottom: 0.5rem;
 }
 
-/* Get started */
+/* Contact */
 .start {
-  margin: clamp(4rem, 10vh, 7rem) 0 0;
+  margin: clamp(1.5rem, 5vh, 3.5rem) 0 0;
   padding: clamp(2rem, 6vw, 4rem);
   border-radius: 24px;
   background: var(--start-bg);
   color: var(--start-ink);
-  scroll-margin-top: 4rem;
 }
 
-.start h2 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+.start h1 {
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -899,14 +953,9 @@ kbd {
   border-bottom-color: var(--accent);
 }
 
-.copied {
-  font-size: 0.9rem;
-  color: var(--accent);
-}
-
 .start-links {
   list-style: none;
-  margin: 0 0 2rem;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -930,22 +979,13 @@ kbd {
   border-color: var(--accent);
 }
 
-.start-aside {
-  max-width: 40rem;
-  font-size: 0.925rem;
-  color: rgba(246, 241, 249, 0.65);
-}
-
-.start-aside a {
-  color: var(--start-ink);
-}
-
 .start :focus-visible {
   outline-color: var(--accent);
 }
 
 /* Footer */
 .foot {
+  width: 100%;
   max-width: var(--max);
   margin: 0 auto;
   padding: 2.5rem var(--gutter) 3rem;
@@ -955,6 +995,46 @@ kbd {
   gap: 1rem;
   color: var(--ink-3);
   font-size: 0.875rem;
+}
+
+.foot-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.foot-links a {
+  color: var(--ink-2);
+  text-underline-offset: 3px;
+}
+
+.foot-links a:hover {
+  color: var(--ink);
+}
+
+/* Status message */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 30;
+  max-width: calc(100vw - 2rem);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.925rem;
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toast.is-shown {
+  opacity: 1;
 }
 
 /* Command menu */
@@ -1110,15 +1190,16 @@ kbd {
     gap: 0.75rem;
   }
 
-  .bar-nav,
+  .nav-home,
   .brand-name,
-  .tool-label {
+  .tool-search,
+  .foot-hint {
     display: none;
   }
 
-  .tool-search {
-    min-width: 0;
-    padding: 0 0.55rem;
+  .bar-nav {
+    margin-left: 0;
+    gap: 1rem;
   }
 
   .hero {

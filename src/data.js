@@ -11,6 +11,8 @@ export const person = {
   github: "https://github.com/Pratyush-05",
   x: "https://twitter.com/iprotweet",
   oddball: "https://www.instagram.com/the.odd.ball_/",
+  intro:
+    "Software Engineer II at Mastercard with 5+ years of experience. I build features for a global payments reporting platform with 18,000+ users, and the LLM agents and MCP tooling that cut our complex debugging time by 70 to 75%.",
   availability: "Open to senior full-stack and AI engineering roles",
 };
 
@@ -65,6 +67,7 @@ export const experience = [
 export const projects = [
   {
     id: "proj-portal",
+    featured: true,
     title: "Deployment-intelligence portal",
     kind: "internal",
     text: "Built independently. Chains Jenkins, Artifactory and Bitbucket evidence to prove the exact commit running for 24 services in 4 environments, with Splunk health checks, Teams alerts and automated release readiness.",
@@ -79,6 +82,7 @@ export const projects = [
   },
   {
     id: "proj-agent",
+    featured: true,
     title: "LLM root-cause agent",
     kind: "internal",
     writeup: true,
@@ -126,7 +130,7 @@ export const education = {
   grade: "CGPA 8.93 out of 10",
 };
 
-// The hero's release cards. Each one links to its changelog entry.
+// The hero's release cards. Each one links to its entry on the About page.
 export const releases = [
   {
     id: "now",
@@ -173,7 +177,7 @@ export const releases = [
   },
 ];
 
-// Real figures from the resume. Each one links to the line it comes from.
+// Real figures from the resume. Each one links to its line on the About page.
 export const stats = [
   { value: "30%", label: "better application performance after a legacy migration", cite: "mc-perf" },
   { value: "70 to 75%", label: "less time on complex debugging, using AI agents", cite: "mc-debug" },
