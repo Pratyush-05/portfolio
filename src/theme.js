@@ -38,12 +38,14 @@ export const reduceMotion = () =>
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Scroll to a section or line and move focus there, so keyboard and screen reader users land in the same place.
-export const goTo = (id) => {
+// Scroll to a section or line, highlight it and move focus there, so keyboard and screen reader users land in the same place.
+// The highlight is a class because :target does not follow links handled by the router.
+export const goTo = (id, smooth) => {
   const el = document.getElementById(id);
   if (!el) return;
-  el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+  document.querySelectorAll(".is-target").forEach((old) => old.classList.remove("is-target"));
+  el.classList.add("is-target");
+  el.scrollIntoView({ behavior: smooth && !reduceMotion() ? "smooth" : "instant", block: "start" });
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });
-  if (window.history && window.history.replaceState) window.history.replaceState(null, "", `#${id}`);
 };

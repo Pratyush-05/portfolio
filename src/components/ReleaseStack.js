@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 const ReleaseStack = ({ releases }) => {
   const [current, setCurrent] = useState(0);
@@ -76,9 +77,9 @@ const ReleaseStack = ({ releases }) => {
                 ))}
               </ul>
               {front && (
-                <a className="card-link" href={`#${release.entry}`}>
+                <Link className="card-link" to={`/about#${release.entry}`}>
                   See full role details
-                </a>
+                </Link>
               )}
             </div>
           );
